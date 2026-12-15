@@ -8,6 +8,7 @@ import pandas as pd
 import joblib
 from collections import deque
 import time
+from alerts import send_alert
 
 # ---------------------------------------------------------
 # STEP 1: Load our trained model and helpers
@@ -128,6 +129,7 @@ def process_packet(packet):
 
     if prediction == "attack":
         print(f"ALERT: {src} -> {dst} | size={len(packet)} | count={row['count']} diff_srv_rate={row['diff_srv_rate']:.2f}")
+        send_alert(src, dst, f"size={len(packet)} diff_srv_rate={row['diff_srv_rate']:.2f}")
     else:
         print(f"OK: {src} -> {dst} | size={len(packet)} | count={row['count']} diff_srv_rate={row['diff_srv_rate']:.2f}")
 
